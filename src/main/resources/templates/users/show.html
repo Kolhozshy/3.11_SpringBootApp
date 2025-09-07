@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+</head>
+<body>
+<h1>User information</h1>
+<table>
+    <tr>
+        <td>
+            <strong>Имя:</strong> <span th:text="${user.name}"></span> <br/>
+            <strong>Возраст:</strong> <span th:text="${user.age}"></span> <br/>
+            <strong>Email:</strong> <span th:text="${user.email}"></span> <br/>
+            <strong>ID:</strong> <span th:text="${user.id}"></span>
+        </td>
+        <td>
+            <a th:href="@{/users/edit(id=${user.id})}">Edit</a>
+            <br/>
+            <form th:action="@{/users/delete}" method="post">
+                <input type="hidden" name="id" th:value="${user.id}">
+                <input type="submit" value="Delete">
+            </form>
+            <br/>
+            <a th:href="@{/users}">К списку пользователей</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
